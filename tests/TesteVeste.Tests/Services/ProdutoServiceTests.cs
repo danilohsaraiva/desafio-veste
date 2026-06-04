@@ -11,17 +11,17 @@ namespace TesteVeste.Tests.Services;
 
 public class ProdutoServiceTests
 {
-    private readonly Mock<IProdutoRepository> _repositoryMock;
+    private readonly Mock<IProdutoRepository> _productRepositoryMock;
     private readonly INotificationService _notifications;
     private readonly IProdutoService _service;
     private readonly Mock<ICategoriaRepository> _categoriaRepositoryMock; // Adicione o repositório de categoria para criar categorias de teste
 
     public ProdutoServiceTests()
     {
-        _repositoryMock = new Mock<IProdutoRepository>();
+        _productRepositoryMock = new Mock<IProdutoRepository>();
         _notifications = new NotificationService();
         _categoriaRepositoryMock = new Mock<ICategoriaRepository>();
-        _service        = new ProdutoService(_repositoryMock.Object, _notifications, _categoriaRepositoryMock.Object);
+        _service        = new ProdutoService(_productRepositoryMock.Object, _notifications, _categoriaRepositoryMock.Object);
     }
 
     // =========================================================================
@@ -33,7 +33,7 @@ public class ProdutoServiceTests
     {
         // Arrange
         var produto = ProdutoFake.ProdutoValido();
-        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
 
         // Act
         var result = await _service.GetByIdAsync(1);
@@ -48,7 +48,7 @@ public class ProdutoServiceTests
     public async Task GetByIdAsync_QuandoProdutoNaoExiste_DeveRetornarFalha()
     {
         // Arrange
-        _repositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
 
         // Act
         var result = await _service.GetByIdAsync(99);
@@ -73,7 +73,7 @@ public class ProdutoServiceTests
             TotalItens = 1,
             Itens = new List<Produto> { ProdutoFake.ProdutoValido() }
         };
-        _repositoryMock.Setup(r => r.GetAllAsync(1, 10)).ReturnsAsync(pagedProdutos);
+        _productRepositoryMock.Setup(r => r.GetAllAsync(1, 10)).ReturnsAsync(pagedProdutos);
 
         // Act
         var result = await _service.GetAllAsync(1, 10);
@@ -94,9 +94,9 @@ public class ProdutoServiceTests
     {
         // Arrange
         var dto = ProdutoFake.CreateDtoValido();
-        _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, null)).ReturnsAsync(false);
-        _repositoryMock.Setup(r => r.AddAsync(It.IsAny<Produto>())).Returns(Task.CompletedTask);
-        _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+        _productRepositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, null)).ReturnsAsync(false);
+        _productRepositoryMock.Setup(r => r.AddAsync(It.IsAny<Produto>())).Returns(Task.CompletedTask);
+        _productRepositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
 
         _categoriaRepositoryMock
             .Setup(r => r.GetByIdAsync(It.IsAny<int>()))
@@ -166,7 +166,7 @@ public class ProdutoServiceTests
     {
         // Arrange
         var dto = ProdutoFake.CreateDtoValido();
-        _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, null)).ReturnsAsync(true);
+        _productRepositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, null)).ReturnsAsync(true);
 
         // Act
         var result = await _service.CreateAsync(dto);
@@ -201,17 +201,17 @@ public class ProdutoServiceTests
         // Arrange
         // var produto = ProdutoFake.ProdutoValido();
         // var dto     = ProdutoFake.UpdateDtoValido();
-        // _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
-        // _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(false);
-        // _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+        // _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        // _productRepositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(false);
+        // _productRepositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
 
         // Arrange
         var produto = ProdutoFake.ProdutoValido();
         var dto = ProdutoFake.UpdateDtoValido();
 
-        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
-        _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(false);
-        _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _productRepositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(false);
+        _productRepositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
 
         _categoriaRepositoryMock
             .Setup(r => r.GetByIdAsync(It.IsAny<int>()))
@@ -234,7 +234,7 @@ public class ProdutoServiceTests
     public async Task UpdateAsync_QuandoProdutoNaoExiste_DeveRetornarFalha()
     {
         // Arrange
-        _repositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
 
         // Act
         var result = await _service.UpdateAsync(99, ProdutoFake.UpdateDtoValido());
@@ -249,7 +249,7 @@ public class ProdutoServiceTests
     {
         // Arrange
         var produtoInativo = ProdutoFake.ProdutoInativo();
-        _repositoryMock.Setup(r => r.GetByIdAsync(2)).ReturnsAsync(produtoInativo);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(2)).ReturnsAsync(produtoInativo);
 
         // Act
         var result = await _service.UpdateAsync(2, ProdutoFake.UpdateDtoValido());
@@ -266,7 +266,7 @@ public class ProdutoServiceTests
         var produto = ProdutoFake.ProdutoValido();
         var dto = ProdutoFake.UpdateDtoValido();
         dto.Nome = string.Empty;
-        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
 
         // Act
         var result = await _service.UpdateAsync(1, dto);
@@ -283,7 +283,7 @@ public class ProdutoServiceTests
         var produto = ProdutoFake.ProdutoValido();
         var dto = ProdutoFake.UpdateDtoValido();
         dto.Preco = -1m;
-        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
 
         // Act
         var result = await _service.UpdateAsync(1, dto);
@@ -299,8 +299,8 @@ public class ProdutoServiceTests
         // Arrange
         var produto = ProdutoFake.ProdutoValido();
         var dto = ProdutoFake.UpdateDtoValido();
-        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
-        _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(true);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _productRepositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(true);
 
         // Act
         var result = await _service.UpdateAsync(1, dto);
@@ -319,8 +319,8 @@ public class ProdutoServiceTests
     {
         // Arrange
         var produto = ProdutoFake.ProdutoValido();
-        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
-        _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _productRepositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
 
         // Act
         var result = await _service.DeleteAsync(1);
@@ -336,7 +336,7 @@ public class ProdutoServiceTests
     public async Task DeleteAsync_QuandoProdutoNaoExiste_DeveRetornarFalha()
     {
         // Arrange
-        _repositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
 
         // Act
         var result = await _service.DeleteAsync(99);
@@ -351,13 +351,13 @@ public class ProdutoServiceTests
     {
         // Arrange
         var produto = ProdutoFake.ProdutoValido();
-        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
-        _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+        _productRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _productRepositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
 
         // Act
         await _service.DeleteAsync(1);
 
         // Assert — verifica que o repositório foi chamado corretamente
-        _repositoryMock.Verify(r => r.SaveChangesAsync(), Times.Once);
+        _productRepositoryMock.Verify(r => r.SaveChangesAsync(), Times.Once);
     }
 }

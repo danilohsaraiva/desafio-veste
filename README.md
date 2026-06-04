@@ -114,14 +114,119 @@ Os testes cobrem:
 - Criação com dados válidos e inválidos (nome vazio, preço zero/negativo, nome duplicado, nome longo)
 - Atualização com produto inexistente e produto inativo
 - Exclusão (soft delete) com produto existente e inexistente
+### Output de Testes Unitários
+![OutPut Tests](docs/images/out-put-tests.png)
+---
+
+## 🏁 Conclusão do Projeto
+
+Este projeto foi desenvolvido com o objetivo de avaliar o desempenho técnico dos estudantes bolsistas do projeto Growdev - Veste Tech, fazendo parte de uma seletiva para uma oportunidade na VESTE S/A.
+
+Durante o desenvolvimento, foram aplicados conceitos como:
+
+- Clean Architecture  
+- SOLID  
+- Validações de regras de negócio  
+- Testes unitários  
 
 ---
 
-# CRUD de Produtos: Done ✅
+## 🚀 Funcionalidades implementadas
 
-| Status | Tarefa |
-|---------|---------|
-| ✅ | Criar produto (CREATE) |
-| ✅ | Buscar produto (READ)|
-| ✅ | Atualizar produto (UPDATE) |
-| ✅ | Deletar produto (DELETE) |
+- ✅ CREATE - Criação de produtos  
+- ✅ READ - Consulta de produtos  
+- ✅ UPDATE - Atualização de produtos  
+- ✅ DELETE - Remoção de produtos  
+
+---
+
+## 🧠 Aprendizados
+
+### 📌 Clean Architecture
+- Compreensão da separação de responsabilidades entre as camadas:
+  - Domain  
+  - Application  
+  - Infrastructure  
+  - Presentation  
+
+- Aplicação de padrões de comunicação como:
+  - CommandResult  
+  - PagedResult  
+
+- Melhoria na escrita de testes unitários e organização de código
+
+---
+
+### 📌 Tecnologias e padrões utilizados
+- C# e .NET 8  
+- Visual Studio Code  
+- Banco de dados em memória  
+- Autenticação JWT (já previamente implementada)  
+- Testes unitários com xUnit e Moq  
+
+---
+
+### 📌 Desafios enfrentados
+- Utilização do Entity Framework  
+- Escrita e ajuste de testes unitários  
+- Organização de mocks em cenários complexos  
+
+---
+
+## 🧪 Testes
+
+- Testes unitários implementados para serviços da aplicação  
+- Uso de xUnit e Moq para simulação de dependências  
+- Validação de regras de negócio e retornos do CommandResult  
+- Ajustes contínuos conforme evolução da regra de negócio  
+
+---
+
+## 📌 Considerações finais
+
+### 💡 Conclusão pessoal sobre o projeto
+
+O projeto ampliou significativamente meu conhecimento em Clean Architecture e separação de responsabilidades. O desacoplamento das camadas foi realizado por meio de interfaces, garantindo baixo acoplamento e maior testabilidade.
+
+Também foi possível compreender melhor o funcionamento do .NET no uso de configurações e variáveis de ambiente, seguindo a ordem:
+
+#### ⚙️ Ordem de Prioridade das Configurações no .NET
+
+→ appsettings.json  
+→ appsettings.{Environment}.json  
+→ User Secrets (em Development)  
+→ Variáveis de ambiente  
+→ Argumentos de linha de comando  
+
+📌 Regra importante:  
+O último valor carregado sobrescreve os anteriores.
+
+
+Além disso, a utilização de testes unitários foi essencial para garantir a confiabilidade das regras de negócio e facilitar a manutenção do código.
+
+---
+
+### 🚀 Possíveis melhorias futuras
+
+- Implementação de um middleware global de tratamento de erros  
+- Melhoria na cobertura de testes unitários  
+- Implementação de paginação e filtros avançados nas consultas  
+- Evolução para um padrão CQRS completo  
+
+🔥 CQRS completo (evolução futura)
+Separação total:
+
+Commands → escrita
+
+Queries → leitura
+
+---
+
+### 📈 Evolução da arquitetura
+
+A evolução do projeto trouxe maior entendimento sobre:
+
+- Organização de código em camadas bem definidas  
+- Uso de interfaces para desacoplamento  
+- Importância de testes para validação de regras de negócio  
+- Integração entre domínio, aplicação e infraestrutura de forma coesa  
