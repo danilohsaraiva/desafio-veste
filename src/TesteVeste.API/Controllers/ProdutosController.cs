@@ -50,6 +50,19 @@ public class ProdutosController : ControllerBase
     }
 
     // TODO: GET /api/produtos/{id}
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(CommandResult<ProdutoDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(CommandResult<ProdutoDto>), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById([FromRoute] int id)
+    {
+        var result = await _service.GetByIdAsync(id);
+        if (!result.Succeeded)
+        {
+            return NotFound(result);
+        }
+
+        return Ok(result);
+    }
 
     // TODO: POST /api/produtos
     // Receba um CreateProdutoDto no body ([FromBody]) e retorne 201 Created em sucesso.

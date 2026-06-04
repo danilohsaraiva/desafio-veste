@@ -88,8 +88,8 @@ Implemente os endpoints REST:
 
 | Método | Rota | Descrição | Status esperado |  |
 |--------|------|-----------|-----------------|---|
-| GET | `/api/produtos?pagina=1&tamanhoPagina=10` | Lista paginada | 200 | ⬜ |
-| GET | `/api/produtos/{id}` | Produto por Id | 200 / 404 | ⬜ |
+| GET | `/api/produtos?pagina=1&tamanhoPagina=10` | Lista paginada | 200 | ✅ |
+| GET | `/api/produtos/{id}` | Produto por Id | 200 / 404 | ✅ |
 | POST | `/api/produtos` | Criar produto | 201 / 400 | ⬜|
 | PUT | `/api/produtos/{id}` | Atualizar produto | 200 / 400 / 404 | ⬜|
 | DELETE | `/api/produtos/{id}` | Desativar produto | 204 / 404 | ⬜ |
@@ -138,7 +138,7 @@ Boa sorte!
 
 | Status | Tarefa |
 |---------|---------|
-| ⬜ | Criar produto (CREATE) |
-| ⬜ | Buscar produto (READ)|
-| ⬜ | Atualizar produto (UPDATE) |
-| ⬜ | Deletar produto (DELETE) |
+| ✅ | Criar produto (CREATE) |
+| ✅ | Buscar produto (READ)|
+| ✅ | Atualizar produto (UPDATE) |
+| ✅ | Deletar produto (DELETE) |
