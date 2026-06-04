@@ -49,6 +49,14 @@ public class ProdutosController : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("ativos")]
+    [ProducesResponseType(typeof(CommandResult<PagedResult<ProdutoDto>>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAllActiveProducts([FromQuery] int pagina = 1, [FromQuery] int tamanhoPagina = 10)
+    {
+        var result = await _service.GetAllActiveProductsAsync(pagina, tamanhoPagina);
+        return Ok(result);
+    }
+
     // TODO: GET /api/produtos/{id}
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(CommandResult<ProdutoDto>), StatusCodes.Status200OK)]

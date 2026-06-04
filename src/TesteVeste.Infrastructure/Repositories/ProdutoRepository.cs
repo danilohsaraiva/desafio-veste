@@ -53,6 +53,29 @@ public class ProdutoRepository : IProdutoRepository
         };
     }
 
+    public async Task<PagedResult<Produto>> GetAllActiveProductsAsync(int pagina, int tamanhoPagina)
+    {
+        var query = _context.Produtos
+            .Include(p => p.Categoria)
+            .AsNoTracking()
+            .Where(p => p.Ativo);
+
+        var totalItens = query.Count();
+
+        var itens = await query
+            .Skip((pagina - 1) * tamanhoPagina)
+            .Take(tamanhoPagina)
+            .ToListAsync();
+
+        return new PagedResult<Produto>
+        {
+            Pagina = pagina,
+            TamanhoPagina = tamanhoPagina,
+            TotalItens = totalItens,
+            Itens = itens
+        };
+    }
+
     public async Task<Produto?> GetByIdAsync(int id)
     {
         // TODO: Retorne o produto pelo Id incluindo a Categoria.

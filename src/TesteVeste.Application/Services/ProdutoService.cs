@@ -57,7 +57,33 @@ public class ProdutoService : IProdutoService
             CategoriaId = p.CategoriaId,
             CategoriaNome = p.Categoria?.Nome
         });
-        
+
+        return CommandResult<PagedResult<ProdutoDto>>.Success(new PagedResult<ProdutoDto>
+        {
+            Pagina = produtosPaginadosResult.Pagina,
+            TamanhoPagina = produtosPaginadosResult.TamanhoPagina,
+            TotalItens = produtosPaginadosResult.TotalItens,
+            Itens = dtos
+        });
+    }
+    
+    public async Task<CommandResult<PagedResult<ProdutoDto>>> GetAllActiveProductsAsync(int pagina, int tamanhoPagina)
+    {
+        var produtosPaginadosResult = await _productRepository.GetAllActiveProductsAsync(pagina, tamanhoPagina);
+
+        var dtos = produtosPaginadosResult.Itens.Select(p => new ProdutoDto
+        {
+            Id = p.Id,
+            Nome = p.Nome,
+            Descricao = p.Descricao,
+            Preco = p.Preco,
+            Estoque = p.Estoque,
+            Ativo = p.Ativo,
+            DataCadastro = p.DataCadastro,
+            CategoriaId = p.CategoriaId,
+            CategoriaNome = p.Categoria?.Nome
+        });
+
         return CommandResult<PagedResult<ProdutoDto>>.Success(new PagedResult<ProdutoDto>
         {
             Pagina = produtosPaginadosResult.Pagina,
