@@ -98,6 +98,8 @@ Implemente os endpoints REST:
 | POST | `/api/produtos` | Criar produto | 201 / 400 | ✅ |
 | PUT | `/api/produtos/{id}` | Atualizar produto | 200 / 400 / 404 | ✅ |
 | DELETE | `/api/produtos/{id}` | Desativar produto | 204 / 404 | ✅ |
+## Overview Scalar
+![OverView Scalar](docs/images/over-view-scalar.png)
 
 ---
 
