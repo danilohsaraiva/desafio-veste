@@ -60,7 +60,9 @@ dotnet run --project src/TesteVeste.API
 > No Scalar, clique em **Authentication → Bearer** e cole o token retornado.
 
 ---
-
+### 
+![Fluxo Clean Architecture](docs/images/fluxo-aplicacao-clean-architecture.drawio.png)
+---
 ## O que você deve implementar
 
 ### 1. `ProdutoService.cs` — Application/Services
@@ -72,8 +74,8 @@ Implemente os métodos do serviço respeitando as **regras de negócio**:
 | 1 | Nome é **obrigatório** e deve ter no máximo **100 caracteres** | ✅ |
 | 2 | Preço deve ser **maior que zero** | ✅ |
 | 3 | Não pode existir dois produtos com o **mesmo nome** (ignorar maiúsculas/minúsculas) | ✅ |
-| 4 | Produto **inativo** não pode ser editado (`UpdateAsync` deve falhar) | ⬜ | 
-| 5 | O `DeleteAsync` é um **soft delete**: apenas define `Ativo = false` |⬜|
+| 4 | Produto **inativo** não pode ser editado (`UpdateAsync` deve falhar) | ✅ | 
+| 5 | O `DeleteAsync` é um **soft delete**: apenas define `Ativo = false` |✅|
 
 ### 2. `ProdutoRepository.cs` — Infrastructure/Repositories
 
@@ -83,13 +85,13 @@ Implemente as consultas usando **Entity Framework Core** com o banco de dados **
 
 Implemente os endpoints REST:
 
-| Método | Rota | Descrição | Status esperado |
-|--------|------|-----------|-----------------|
-| GET | `/api/produtos?pagina=1&tamanhoPagina=10` | Lista paginada | 200 |
-| GET | `/api/produtos/{id}` | Produto por Id | 200 / 404 |
-| POST | `/api/produtos` | Criar produto | 201 / 400 |
-| PUT | `/api/produtos/{id}` | Atualizar produto | 200 / 400 / 404 |
-| DELETE | `/api/produtos/{id}` | Desativar produto | 204 / 404 |
+| Método | Rota | Descrição | Status esperado |  |
+|--------|------|-----------|-----------------|---|
+| GET | `/api/produtos?pagina=1&tamanhoPagina=10` | Lista paginada | 200 | ⬜ |
+| GET | `/api/produtos/{id}` | Produto por Id | 200 / 404 | ⬜ |
+| POST | `/api/produtos` | Criar produto | 201 / 400 | ⬜|
+| PUT | `/api/produtos/{id}` | Atualizar produto | 200 / 400 / 404 | ⬜|
+| DELETE | `/api/produtos/{id}` | Desativar produto | 204 / 404 | ⬜ |
 
 ---
 

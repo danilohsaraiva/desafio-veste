@@ -41,6 +41,13 @@ public class ProdutosController : ControllerBase
 
     // TODO: GET /api/produtos?pagina=1&tamanhoPagina=10
     // Use [FromQuery] para receber os parâmetros de paginação com valores padrão.
+    [HttpGet]
+    [ProducesResponseType(typeof(CommandResult<PaginationResult<ProdutoDto>>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAll([FromQuery] int pagina = 1, [FromQuery] int tamanhoPagina = 10)
+    {
+        var result = await _service.GetAllAsync(pagina, tamanhoPagina);
+        return Ok(result);
+    }
 
     // TODO: GET /api/produtos/{id}
 
