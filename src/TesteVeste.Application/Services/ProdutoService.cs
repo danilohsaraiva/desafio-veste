@@ -1,3 +1,4 @@
+using System.Xml;
 using TesteVeste.Application.DTOs;
 using TesteVeste.Application.Interfaces;
 using TesteVeste.Application.Notifications;
@@ -130,7 +131,7 @@ public class ProdutoService : IProdutoService
             _notifications.AddNotification("Nome deve ter no máximo 100 caracteres.");
         }
 
-        if(await _productRepository.ExistsWithNameAsync(dto.Nome))
+        if (await _productRepository.ExistsWithNameAsync(dto.Nome))
         {
             _notifications.AddNotification("Já existe um produto com este nome.");
         }

@@ -14,12 +14,14 @@ public class ProdutoServiceTests
     private readonly Mock<IProdutoRepository> _repositoryMock;
     private readonly INotificationService _notifications;
     private readonly IProdutoService _service;
+    private readonly Mock<ICategoriaRepository> _categoriaRepositoryMock; // Adicione o repositório de categoria para criar categorias de teste
 
     public ProdutoServiceTests()
     {
         _repositoryMock = new Mock<IProdutoRepository>();
-        _notifications  = new NotificationService();
-        _service        = new ProdutoService(_repositoryMock.Object, _notifications);
+        _notifications = new NotificationService();
+        _categoriaRepositoryMock = new Mock<ICategoriaRepository>();
+        _service        = new ProdutoService(_repositoryMock.Object, _notifications, _categoriaRepositoryMock.Object);
     }
 
     // =========================================================================
@@ -95,6 +97,14 @@ public class ProdutoServiceTests
         _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, null)).ReturnsAsync(false);
         _repositoryMock.Setup(r => r.AddAsync(It.IsAny<Produto>())).Returns(Task.CompletedTask);
         _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+
+        _categoriaRepositoryMock
+            .Setup(r => r.GetByIdAsync(It.IsAny<int>()))
+            .ReturnsAsync(new Categoria
+            {
+                Id = 1,
+                Nome = "Categoria Teste"
+            });
 
         // Act
         var result = await _service.CreateAsync(dto);
@@ -189,11 +199,27 @@ public class ProdutoServiceTests
     public async Task UpdateAsync_ComDadosValidos_DeveRetornarSucesso()
     {
         // Arrange
+        // var produto = ProdutoFake.ProdutoValido();
+        // var dto     = ProdutoFake.UpdateDtoValido();
+        // _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        // _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(false);
+        // _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+
+        // Arrange
         var produto = ProdutoFake.ProdutoValido();
-        var dto     = ProdutoFake.UpdateDtoValido();
+        var dto = ProdutoFake.UpdateDtoValido();
+
         _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
         _repositoryMock.Setup(r => r.ExistsWithNameAsync(dto.Nome, 1)).ReturnsAsync(false);
         _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+
+        _categoriaRepositoryMock
+            .Setup(r => r.GetByIdAsync(It.IsAny<int>()))
+            .ReturnsAsync(new Categoria
+            {
+                Id = 1,
+                Nome = "Categoria Teste"
+            });
 
         // Act
         var result = await _service.UpdateAsync(1, dto);
