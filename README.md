@@ -60,8 +60,9 @@ dotnet run --project src/TesteVeste.API
 > No Scalar, clique em **Authentication → Bearer** e cole o token retornado.
 
 ---
-### 
-![Fluxo Clean Architecture](docs/images/fluxo-aplicacao-clean-architecture.drawio.png)
+### Para melhor entendimento:
+![Estrutura Clean Architecture](docs/images/estrutura-clean-architecture.png)
+![Fluxo Clean Architecture](docs/images/fluxo-aplicacao-clean-architecture.png)
 ---
 ## O que você deve implementar
 

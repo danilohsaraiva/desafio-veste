@@ -70,7 +70,7 @@ public class ProdutoRepository : IProdutoRepository
         // TODO: Retorne true se já existir um produto com o mesmo nome.
         var exists = await _context.Produtos
             .AsNoTracking()
-            .AnyAsync(p => p.Nome.ToLower() == name.ToLower() && (!excludeId.HasValue || p.Id != excludeId.Value));
+            .AnyAsync(p => p.Nome.ToLower() == nome.ToLower() && (!excludeId.HasValue || p.Id != excludeId.Value));
 
         // Ignore o produto com Id == excludeId (usado ao atualizar).
         return exists;
@@ -80,21 +80,26 @@ public class ProdutoRepository : IProdutoRepository
     {
         // TODO: Adicione o produto ao contexto (sem salvar ainda).
         _context.Produtos.Add(produto);
-            
+        return Task.CompletedTask;
     }
 
-    public Task Update(Produto produto)
+    public void Update(Produto produto)
     {
         // TODO: Marque o produto como modificado no contexto (sem salvar ainda).
         _context.Produtos.Update(produto);
 
     }
 
-    public Task SoftDeleteAsync(int id)
-    {
-        _context.Produtos.Where(p => p.Id == id).ExecuteUpdate(p => p.SetProperty(prod => prod.Ativo, false));
-        return Task.CompletedTask;
-    }
+        public async Task SoftDeleteAsync(int id)
+        {
+        var produto = _context.Produtos.Find(id);
+            
+            if (produto != null)        {
+                produto.Ativo = false;
+                _context.Produtos.Update(produto);
+                await _context.SaveChangesAsync();
+            }
+        }
 
     public async Task<bool> SaveChangesAsync()
     {

@@ -207,7 +207,8 @@ public class ProdutoService : IProdutoService
             return CommandResult<bool>.Failure(_notifications.Notifications);
         }
         // Caso contrário, defina Ativo = false e salve (regra 5).
-        _repository.SoftDeleteAsync(id);
+        produto.Ativo = false;
+        _repository.Update(produto);
         await _repository.SaveChangesAsync();
         return CommandResult<bool>.Success(true);
     }
