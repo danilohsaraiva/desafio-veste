@@ -32,39 +32,79 @@ public class ProdutoRepository : IProdutoRepository
     public Task<PagedResult<Produto>> GetAllAsync(int pagina, int tamanhoPagina)
     {
         // TODO: Retorne os produtos paginados incluindo a Categoria.
-        //       Construa um PagedResult<Produto> com Pagina, TamanhoPagina, TotalItens e Itens.
+        var query = _context.Produtos
+            .Include(p => p.Categoria)
+            .AsNoTracking();
+
+        var totalItens = query.Count();
+
+        // Construa um PagedResult<Produto> com Pagina, TamanhoPagina, TotalItens e Itens.
+        var itens = await query
+            .Skip((pagina - 1) * tamanhoPagina)
+            .Take(tamanhoPagina)
+            .ToListAsync();
+
+        return new PagedResult<Produto>
+        {
+            Pagina = pagina,
+            TamanhoPagina = tamanhoPagina,
+            TotalItens = totalItens,
+            Itens = itens
+        };
+
         throw new NotImplementedException();
     }
 
     public Task<Produto?> GetByIdAsync(int id)
     {
         // TODO: Retorne o produto pelo Id incluindo a Categoria.
-        //       Retorne null se não encontrado.
+        var produto = await _context.Produtos
+            .Include(p => p.Categoria)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Id == id);
+        // Retorne null se não encontrado.
+
+        return produto;
+
         throw new NotImplementedException();
     }
 
     public Task<bool> ExistsWithNameAsync(string nome, int? excludeId = null)
     {
         // TODO: Retorne true se já existir um produto com o mesmo nome.
-        //       Ignore o produto com Id == excludeId (usado ao atualizar).
+        var exists = await _context.Produtos
+            .AsNoTracking()
+            .AnyAsync(p => p.Nome.ToLower() == name.ToLower() && (!excludeId.HasValue || p.Id != excludeId.Value));
+
+        // Ignore o produto com Id == excludeId (usado ao atualizar).
+        return exists;
+
         throw new NotImplementedException();
     }
 
     public Task AddAsync(Produto produto)
     {
         // TODO: Adicione o produto ao contexto (sem salvar ainda).
+        _context.Produtos.Add(produto);
+            
         throw new NotImplementedException();
     }
 
     public void Update(Produto produto)
     {
         // TODO: Marque o produto como modificado no contexto (sem salvar ainda).
+        _context.Produtos.Update(produto);
+
         throw new NotImplementedException();
     }
 
     public Task<bool> SaveChangesAsync()
     {
         // TODO: Salve as alterações e retorne true se ao menos uma linha foi afetada.
+        var result = await _context.SaveChangesAsync();
+        
+        return result > 0;
+
         throw new NotImplementedException();
     }
 }
