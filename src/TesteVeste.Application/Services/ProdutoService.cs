@@ -70,7 +70,7 @@ public class ProdutoService : IProdutoService
         //       Se não existir, adicione uma notificação e retorne Failure.
         if (produto is null)
         {
-            _notifications.AddNotification("Failure.");
+            _notifications.AddNotification("Produto não encontrado.");
             return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
         return CommandResult<ProdutoDto>.Success(new ProdutoDto

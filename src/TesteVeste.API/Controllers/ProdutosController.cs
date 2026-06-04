@@ -73,7 +73,7 @@ public class ProdutosController : ControllerBase
         var result = await _service.CreateAsync(dto);
         if (!result.Succeeded)
         {
-            return BadRequest(result); // Retorna 400 Bad Request em caso de falha
+            return BadRequest(result.Messages); // Retorna 400 Bad Request em caso de falha
         }
 
         return CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result);
@@ -81,7 +81,26 @@ public class ProdutosController : ControllerBase
 
     // TODO: PUT /api/produtos/{id}
     // Receba um UpdateProdutoDto no body ([FromBody]).
+    [HttpPut("{id}")]
+    [ProducesResponseType(typeof(CommandResult<UpdateProdutoDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(CommandResult<UpdateProdutoDto>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(CommandResult<UpdateProdutoDto>), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdateProdutoDto dto)
+    {
+        var result = await _service.GetByIdAsync(id);
+         if (!result.Succeeded)
+         {
+             return NotFound(result.Messages); // Retorna 404 Not Found se o produto não existir
+         }
 
+        var result2 = await _service.UpdateAsync(id, dto);
+        if (!result2.Succeeded)
+        {
+            return BadRequest(result.Messages); // Retorna 400 Bad Request em caso de falha
+        }
+
+        return Ok(result2);
+    }
     // TODO: DELETE /api/produtos/{id}
     // Retorne 204 No Content em caso de sucesso.
 }
