@@ -66,6 +66,18 @@ public class ProdutosController : ControllerBase
 
     // TODO: POST /api/produtos
     // Receba um CreateProdutoDto no body ([FromBody]) e retorne 201 Created em sucesso.
+    [HttpPost]
+    [ProducesResponseType(typeof(CommandResult<ProdutoDto>), StatusCodes.Status201Created)]
+    public async Task<IActionResult> Create([FromBody] CreateProdutoDto dto)
+    {
+        var result = await _service.CreateAsync(dto);
+        if (!result.Succeeded)
+        {
+            return BadRequest(result); // Retorna 400 Bad Request em caso de falha
+        }
+
+        return CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result);
+    }
 
     // TODO: PUT /api/produtos/{id}
     // Receba um UpdateProdutoDto no body ([FromBody]).

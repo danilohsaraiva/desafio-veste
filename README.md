@@ -90,7 +90,7 @@ Implemente os endpoints REST:
 |--------|------|-----------|-----------------|---|
 | GET | `/api/produtos?pagina=1&tamanhoPagina=10` | Lista paginada | 200 | ✅ |
 | GET | `/api/produtos/{id}` | Produto por Id | 200 / 404 | ✅ |
-| POST | `/api/produtos` | Criar produto | 201 / 400 | ⬜|
+| POST | `/api/produtos` | Criar produto | 201 / 400 | ✅ |
 | PUT | `/api/produtos/{id}` | Atualizar produto | 200 / 400 / 404 | ⬜|
 | DELETE | `/api/produtos/{id}` | Desativar produto | 204 / 404 | ⬜ |
 
