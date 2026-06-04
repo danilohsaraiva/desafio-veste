@@ -306,32 +306,32 @@ public class ProdutoServiceTests
         Assert.False(produto.Ativo);
     }
 
-    // [Fact]
-    // public async Task DeleteAsync_QuandoProdutoNaoExiste_DeveRetornarFalha()
-    // {
-    //     // Arrange
-    //     _repositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
+    [Fact]
+    public async Task DeleteAsync_QuandoProdutoNaoExiste_DeveRetornarFalha()
+    {
+        // Arrange
+        _repositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Produto?)null);
 
-    //     // Act
-    //     var result = await _service.DeleteAsync(99);
+        // Act
+        var result = await _service.DeleteAsync(99);
 
-    //     // Assert
-    //     Assert.False(result.Succeeded);
-    //     Assert.NotEmpty(result.Messages);
-    // }
+        // Assert
+        Assert.False(result.Succeeded);
+        Assert.NotEmpty(result.Messages);
+    }
 
-    // [Fact]
-    // public async Task DeleteAsync_DeveChamarSaveChanges()
-    // {
-    //     // Arrange
-    //     var produto = ProdutoFake.ProdutoValido();
-    //     _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
-    //     _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
+    [Fact]
+    public async Task DeleteAsync_DeveChamarSaveChanges()
+    {
+        // Arrange
+        var produto = ProdutoFake.ProdutoValido();
+        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(produto);
+        _repositoryMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(true);
 
-    //     // Act
-    //     await _service.DeleteAsync(1);
+        // Act
+        await _service.DeleteAsync(1);
 
-    //     // Assert — verifica que o repositório foi chamado corretamente
-    //     _repositoryMock.Verify(r => r.SaveChangesAsync(), Times.Once);
-    // }
+        // Assert — verifica que o repositório foi chamado corretamente
+        _repositoryMock.Verify(r => r.SaveChangesAsync(), Times.Once);
+    }
 }
