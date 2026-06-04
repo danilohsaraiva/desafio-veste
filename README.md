@@ -14,6 +14,8 @@ A estrutura já está criada e parte do código já está implementado como refe
 
 ```
 TesteVeste/
+├── docs/
+│   ├── images/                     → Imagens
 ├── src/
 │   ├── TesteVeste.Domain/          → Entidades e interfaces de repositório
 │   ├── TesteVeste.Application/     → Serviços, DTOs e interfaces de serviço
@@ -115,26 +117,7 @@ Os testes cobrem:
 
 ---
 
-## Dicas
-
-- Leia os comentários `// TODO` em cada arquivo — eles descrevem exatamente o que implementar.
-- Use `_notifications.AddNotification("mensagem")` para registrar erros de negócio.
-- Retorne `CommandResult<T>.Failure(_notifications.Notifications)` em caso de falha.
-- Retorne `CommandResult<T>.Success(dto)` em caso de sucesso.
-- O banco de dados já começa populado com categorias e produtos (veja `DataSeeder.cs`).
-
----
-
-## Entrega
-
-Suba o projeto em um repositório **público** no GitHub e envie o link.
-
-Boa sorte!
-
----
-
-## Entendendo o desafio 
-# Checklist - CRUD de Produtos
+# CRUD de Produtos: Done ✅
 
 | Status | Tarefa |
 |---------|---------|
