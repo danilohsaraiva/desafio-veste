@@ -127,3 +127,15 @@ Os testes cobrem:
 Suba o projeto em um repositório **público** no GitHub e envie o link.
 
 Boa sorte!
+
+---
+
+## Entendendo o desafio 
+# Checklist - CRUD de Produtos
+
+| Status | Tarefa |
+|---------|---------|
+| ⬜ | Criar produto (CREATE) |
+| ⬜ | Buscar produto (READ)|
+| ⬜ | Atualizar produto (UPDATE) |
+| ⬜ | Deletar produto (DELETE) |
