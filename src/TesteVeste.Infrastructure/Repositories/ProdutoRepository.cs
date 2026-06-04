@@ -29,7 +29,7 @@ public class ProdutoRepository : IProdutoRepository
         _context = context;
     }
 
-    public Task<PagedResult<Produto>> GetAllAsync(int pagina, int tamanhoPagina)
+    public async Task<PagedResult<Produto>> GetAllAsync(int pagina, int tamanhoPagina)
     {
         // TODO: Retorne os produtos paginados incluindo a Categoria.
         var query = _context.Produtos
@@ -51,11 +51,9 @@ public class ProdutoRepository : IProdutoRepository
             TotalItens = totalItens,
             Itens = itens
         };
-
-        throw new NotImplementedException();
     }
 
-    public Task<Produto?> GetByIdAsync(int id)
+    public async Task<Produto?> GetByIdAsync(int id)
     {
         // TODO: Retorne o produto pelo Id incluindo a Categoria.
         var produto = await _context.Produtos
@@ -65,11 +63,9 @@ public class ProdutoRepository : IProdutoRepository
         // Retorne null se não encontrado.
 
         return produto;
-
-        throw new NotImplementedException();
     }
 
-    public Task<bool> ExistsWithNameAsync(string nome, int? excludeId = null)
+    public async Task<bool> ExistsWithNameAsync(string nome, int? excludeId = null)
     {
         // TODO: Retorne true se já existir um produto com o mesmo nome.
         var exists = await _context.Produtos
@@ -78,8 +74,6 @@ public class ProdutoRepository : IProdutoRepository
 
         // Ignore o produto com Id == excludeId (usado ao atualizar).
         return exists;
-
-        throw new NotImplementedException();
     }
 
     public Task AddAsync(Produto produto)
@@ -87,24 +81,26 @@ public class ProdutoRepository : IProdutoRepository
         // TODO: Adicione o produto ao contexto (sem salvar ainda).
         _context.Produtos.Add(produto);
             
-        throw new NotImplementedException();
     }
 
-    public void Update(Produto produto)
+    public Task Update(Produto produto)
     {
         // TODO: Marque o produto como modificado no contexto (sem salvar ainda).
         _context.Produtos.Update(produto);
 
-        throw new NotImplementedException();
     }
 
-    public Task<bool> SaveChangesAsync()
+    public Task SoftDeleteAsync(int id)
+    {
+        _context.Produtos.Where(p => p.Id == id).ExecuteUpdate(p => p.SetProperty(prod => prod.Ativo, false));
+        return Task.CompletedTask;
+    }
+
+    public async Task<bool> SaveChangesAsync()
     {
         // TODO: Salve as alterações e retorne true se ao menos uma linha foi afetada.
         var result = await _context.SaveChangesAsync();
         
         return result > 0;
-
-        throw new NotImplementedException();
     }
 }

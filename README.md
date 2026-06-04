@@ -67,13 +67,13 @@ dotnet run --project src/TesteVeste.API
 
 Implemente os métodos do serviço respeitando as **regras de negócio**:
 
-| # | Regra |
-|---|-------|
-| 1 | Nome é **obrigatório** e deve ter no máximo **100 caracteres** |
-| 2 | Preço deve ser **maior que zero** |
-| 3 | Não pode existir dois produtos com o **mesmo nome** (ignorar maiúsculas/minúsculas) |
-| 4 | Produto **inativo** não pode ser editado (`UpdateAsync` deve falhar) |
-| 5 | O `DeleteAsync` é um **soft delete**: apenas define `Ativo = false` |
+| # | Regra ||
+|---|-------|---|
+| 1 | Nome é **obrigatório** e deve ter no máximo **100 caracteres** | ✅ |
+| 2 | Preço deve ser **maior que zero** | ✅ |
+| 3 | Não pode existir dois produtos com o **mesmo nome** (ignorar maiúsculas/minúsculas) | ✅ |
+| 4 | Produto **inativo** não pode ser editado (`UpdateAsync` deve falhar) | ⬜ | 
+| 5 | O `DeleteAsync` é um **soft delete**: apenas define `Ativo = false` |⬜|
 
 ### 2. `ProdutoRepository.cs` — Infrastructure/Repositories
 
