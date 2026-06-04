@@ -94,24 +94,39 @@ public class ProdutoService : IProdutoService
     public async Task<CommandResult<ProdutoDto>> CreateAsync(CreateProdutoDto dto)
     {
         // TODO: Valide os campos (regras 1 e 2), verifique duplicidade de nome (regra 3)
-        if (string.IsNullOrWhiteSpace(dto.Nome) || dto.Nome.Length > 100)
+        if (string.IsNullOrWhiteSpace(dto.Nome))
         {
-            _notifications.AddNotification("Nome é obrigatório e deve ter no máximo 100 caracteres.");
-            return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
+            _notifications.AddNotification("Nome é obrigatório.");
+        }
+
+        if(dto.Nome.Length > 100)
+        {
+            _notifications.AddNotification("Nome deve ter no máximo 100 caracteres.");
         }
 
         if(await _productRepository.ExistsWithNameAsync(dto.Nome))
         {
             _notifications.AddNotification("Já existe um produto com este nome.");
-            return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
 
         if (dto.Preco <= 0)
         {
             _notifications.AddNotification("Preço deve ser maior que zero.");
-            return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
 
+        if (dto.CategoriaId is int categoriaId)
+        {
+            if (await _categoryRepository.GetByIdAsync(categoriaId) is null)
+            {
+                _notifications.AddNotification("Categoria não encontrada.");
+            }
+        }
+
+        if (_notifications.HasNotifications)
+        {
+            return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
+        }
+        
         // e persista o novo produto.
         var produto = new Produto
         {
