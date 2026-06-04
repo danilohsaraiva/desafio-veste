@@ -1,16 +1,16 @@
-# Desafio Técnico — Desenvolvedor C# / .NET
+#   🚀 Desafio Técnico — Desenvolvedor C# / .NET
 
-## Contexto
+## 📌 Contexto
 
 Você fará parte de um time que desenvolve APIs RESTful em **C# com .NET 8**, seguindo Clean Architecture.
 
 Este projeto simula um pequeno sistema de gestão de produtos de uma loja de roupas.
 A estrutura já está criada e parte do código já está implementado como referência.  
-**Sua tarefa é completar a implementação do CRUD de Produtos.**
+**👉 Sua tarefa é completar a implementação do CRUD de Produtos.**
 
 ---
 
-## Estrutura do Projeto
+## 🧱 Estrutura do Projeto
 
 ```
 TesteVeste/
@@ -32,14 +32,14 @@ TesteVeste/
 
 ---
 
-## Pré-requisitos
+## 🛠️ Pré-requisitos
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download)
 - Git
 
 ---
 
-## Como rodar
+## ▶️ Como rodar
 
 ```bash
 # Clonar o projeto
@@ -48,7 +48,10 @@ cd TesteVeste
 
 # Rodar a API (sem precisar de banco de dados)
 dotnet run --project src/TesteVeste.API
+```
 
+## 🌐 Acessar a documentação da API
+```
 # Acessar a documentação da API (Scalar)
 # http://localhost:5285/scalar/v1
 ```
@@ -62,11 +65,11 @@ dotnet run --project src/TesteVeste.API
 > No Scalar, clique em **Authentication → Bearer** e cole o token retornado.
 
 ---
-### Para melhor entendimento:
+### 🔥 Para melhor entendimento
 ![Estrutura Clean Architecture](docs/images/estrutura-clean-architecture.png)
 ![Fluxo Clean Architecture](docs/images/fluxo-aplicacao-clean-architecture.png)
 ---
-## O que você deve implementar
+## 👉 O que foi implementado
 
 ### 1. `ProdutoService.cs` — Application/Services
 
@@ -98,7 +101,7 @@ Implemente os endpoints REST:
 
 ---
 
-## Critério de avaliação
+## 🧩 Critério de avaliação
 
 Execute os testes ao finalizar:
 
@@ -114,7 +117,7 @@ Os testes cobrem:
 - Criação com dados válidos e inválidos (nome vazio, preço zero/negativo, nome duplicado, nome longo)
 - Atualização com produto inexistente e produto inativo
 - Exclusão (soft delete) com produto existente e inexistente
-### Output de Testes Unitários
+### 👁‍🗨 Output de Testes Unitários
 ![OutPut Tests](docs/images/out-put-tests.png)
 ---
 
