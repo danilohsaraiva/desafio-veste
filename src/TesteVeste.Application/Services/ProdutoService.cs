@@ -26,19 +26,23 @@ namespace TesteVeste.Application.Services;
 
 public class ProdutoService : IProdutoService
 {
-    private readonly IProdutoRepository _repository;
+    private readonly ICategoriaRepository _categoryRepository;
+    private readonly IProdutoRepository _productRepository;
     private readonly INotificationService _notifications;
 
-    public ProdutoService(IProdutoRepository repository, INotificationService notifications)
+    
+
+    public ProdutoService(IProdutoRepository productRepository, INotificationService notifications, ICategoriaRepository categoryRepository)
     {
-        _repository = repository;
+        _categoryRepository = categoryRepository;
+        _productRepository = productRepository;
         _notifications = notifications;
     }
 
     public async Task<CommandResult<PagedResult<ProdutoDto>>> GetAllAsync(int pagina, int tamanhoPagina)
     {
         // TODO: Busque os produtos paginados no repositório e mapeie para ProdutoDto.
-        var produtosPaginadosResult = await _repository.GetAllAsync(pagina, tamanhoPagina);
+        var produtosPaginadosResult = await _productRepository.GetAllAsync(pagina, tamanhoPagina);
 
         //Propriedades de ProdutoDtoo: Id, Nome, Descricao, Preco, Estoque, Ativo, DataCadastro, CategoriaId, CategoriaNome
         var dtos = produtosPaginadosResult.Itens.Select(p => new ProdutoDto
@@ -66,7 +70,7 @@ public class ProdutoService : IProdutoService
     public async Task<CommandResult<ProdutoDto>> GetByIdAsync(int id)
     {
         // TODO: Busque o produto pelo Id.
-        var produto = await _repository.GetByIdAsync(id);
+        var produto = await _productRepository.GetByIdAsync(id);
         //       Se não existir, adicione uma notificação e retorne Failure.
         if (produto is null)
         {
@@ -96,7 +100,7 @@ public class ProdutoService : IProdutoService
             return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
 
-        if(await _repository.ExistsWithNameAsync(dto.Nome))
+        if(await _productRepository.ExistsWithNameAsync(dto.Nome))
         {
             _notifications.AddNotification("Já existe um produto com este nome.");
             return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
@@ -107,7 +111,6 @@ public class ProdutoService : IProdutoService
             _notifications.AddNotification("Preço deve ser maior que zero.");
             return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
-
 
         // e persista o novo produto.
         var produto = new Produto
@@ -121,8 +124,8 @@ public class ProdutoService : IProdutoService
             CategoriaId = dto.CategoriaId
         };
 
-        await _repository.AddAsync(produto);
-        await _repository.SaveChangesAsync();
+        await _productRepository.AddAsync(produto);
+        await _productRepository.SaveChangesAsync();
 
         return CommandResult<ProdutoDto>.Success(new ProdutoDto
         {
@@ -141,7 +144,8 @@ public class ProdutoService : IProdutoService
     public async Task<CommandResult<ProdutoDto>> UpdateAsync(int id, UpdateProdutoDto dto)
     {
         // TODO: Busque o produto, valide se está ativo (regra 4),
-        var produto = await _repository.GetByIdAsync(id);
+        var produto = await _productRepository.GetByIdAsync(id);
+
         if (produto is null)
         {
             _notifications.AddNotification("Produto não encontrado.");
@@ -154,23 +158,35 @@ public class ProdutoService : IProdutoService
             return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
 
-
         //       valide os campos (regras 1 e 2), verifique duplicidade (regra 3)
-        if (string.IsNullOrWhiteSpace(dto.Nome) || dto.Nome.Length > 100)
+        if (string.IsNullOrWhiteSpace(dto.Nome))
         {
-            _notifications.AddNotification("Nome é obrigatório e deve ter no máximo 100 caracteres.");
-            return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
+            _notifications.AddNotification("Nome é obrigatório.");
         }
 
-        if (await _repository.ExistsWithNameAsync(dto.Nome, id))
+        if (dto.Nome.Length > 100)
+        {
+            _notifications.AddNotification("Nome deve ter no máximo 100 caracteres.");
+        }
+
+        if (await _productRepository.ExistsWithNameAsync(dto.Nome, id))
         {
             _notifications.AddNotification("Já existe um produto com este nome.");
-            return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
 
-        if(dto.Preco <= 0)
+        if (dto.Preco <= 0)
         {
             _notifications.AddNotification("Preço deve ser maior que zero.");
+        }
+
+        var categoria = await _categoryRepository.GetByIdAsync(dto.CategoriaId);
+        if (categoria is null)
+        {
+            _notifications.AddNotification("Categoria não encontrada.");
+            return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
+        }
+        if (_notifications.HasNotifications)
+        {
             return CommandResult<ProdutoDto>.Failure(_notifications.Notifications);
         }
 
@@ -181,8 +197,8 @@ public class ProdutoService : IProdutoService
         produto.CategoriaId = dto.CategoriaId;
         
         //       e salve as alterações.
-        _repository.Update(produto);
-        await _repository.SaveChangesAsync();
+        _productRepository.Update(produto);
+        await _productRepository.SaveChangesAsync();
 
         return CommandResult<ProdutoDto>.Success(new ProdutoDto
         {
@@ -201,15 +217,15 @@ public class ProdutoService : IProdutoService
     public async Task<CommandResult<bool>> DeleteAsync(int id)
     {
         // TODO: Busque o produto. Se não existir, retorne Failure.
-        var produto = await _repository.GetByIdAsync(id);
+        var produto = await _productRepository.GetByIdAsync(id);
         if (produto is null)        {
             _notifications.AddNotification("Produto não encontrado.");
             return CommandResult<bool>.Failure(_notifications.Notifications);
         }
         // Caso contrário, defina Ativo = false e salve (regra 5).
         produto.Ativo = false;
-        _repository.Update(produto);
-        await _repository.SaveChangesAsync();
+        _productRepository.Update(produto);
+        await _productRepository.SaveChangesAsync();
         return CommandResult<bool>.Success(true);
     }
 }

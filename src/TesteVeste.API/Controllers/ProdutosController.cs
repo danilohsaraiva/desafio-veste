@@ -87,20 +87,11 @@ public class ProdutosController : ControllerBase
     [ProducesResponseType(typeof(CommandResult<UpdateProdutoDto>), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdateProdutoDto dto)
     {
-        var result = await _service.GetByIdAsync(id);
-        if (!result.Succeeded)
-        {
-            return NotFound(result.Messages); // Retorna 404 Not Found se o produto não existir
-        }
-
-        var result2 = await _service.UpdateAsync(id, dto);
-        if (!result2.Succeeded)
-        {
-            return BadRequest(result.Messages); // Retorna 400 Bad Request em caso de falha
-        }
-
-        return Ok(result2);
+        var result = await _service.UpdateAsync(id, dto);
+       
+        return Ok(result);
     }
+    
     // TODO: DELETE /api/produtos/{id}
     // Retorne 204 No Content em caso de sucesso.
     [HttpDelete("{id}")]
